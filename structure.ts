@@ -1,9 +1,25 @@
 import type {StructureBuilder, StructureResolver} from 'sanity/structure'
+import {SEO_MENU_ITEMS} from './schemaTypes/documents/siteSeoPages'
+
+function seoMenuItem(
+  S: StructureBuilder,
+  item: (typeof SEO_MENU_ITEMS)[number],
+) {
+  return S.listItem()
+    .title(item.menuTitle)
+    .child(
+      S.document()
+        .schemaType(item.schemaType)
+        .documentId(item.documentId)
+        .title(item.menuTitle),
+    )
+}
 
 /**
  * Studio structure.
  *
- * Розділ «Блог» — статті, автори та SEO-налаштування сторінки блогу.
+ * «Блог» — статті та автори.
+ * «SEO» — SEO-налаштування сторінок сайту (зокрема сторінки блогу).
  */
 export const structure: StructureResolver = (S: StructureBuilder) =>
   S.list()
@@ -29,15 +45,14 @@ export const structure: StructureResolver = (S: StructureBuilder) =>
                     .title('Автори блогу')
                     .defaultOrdering([{field: 'name', direction: 'asc'}]),
                 ),
-              S.divider(),
-              S.listItem()
-                .title('Налаштування сторінки блогу')
-                .child(
-                  S.document()
-                    .schemaType('blogPage')
-                    .documentId('blogPage')
-                    .title('Сторінка блогу'),
-                ),
             ]),
+        ),
+      S.divider(),
+      S.listItem()
+        .title('🔍 SEO')
+        .child(
+          S.list()
+            .title('SEO')
+            .items(SEO_MENU_ITEMS.map((item) => seoMenuItem(S, item))),
         ),
     ])

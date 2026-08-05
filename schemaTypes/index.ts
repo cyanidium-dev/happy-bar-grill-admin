@@ -2,6 +2,7 @@
 import {blogPost} from './documents/blogPost'
 import {blogAuthor} from './documents/blogAuthor'
 import {blogPage} from './documents/blogPage'
+import {siteSeoPageTypes} from './documents/siteSeoPages'
 import {seoSettings} from './objects/seoSettings'
 import {faqAnswerButton} from './objects/faqAnswerButton'
 import {faqQuestion} from './objects/faqQuestion'
@@ -12,6 +13,7 @@ export const schemaTypes = [
   blogPost,
   blogAuthor,
   blogPage,
+  ...siteSeoPageTypes,
   // blog support objects
   seoSettings,
   faqAnswerButton,
