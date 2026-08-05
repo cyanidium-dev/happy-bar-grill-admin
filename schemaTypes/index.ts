@@ -1,1 +1,20 @@
-export const schemaTypes = []
+// === Blog (за зразком kondor-pc-admin) ===
+import {blogPost} from './documents/blogPost'
+import {blogAuthor} from './documents/blogAuthor'
+import {blogPage} from './documents/blogPage'
+import {seoSettings} from './objects/seoSettings'
+import {faqAnswerButton} from './objects/faqAnswerButton'
+import {faqQuestion} from './objects/faqQuestion'
+import {gallerySection} from './objects/gallerySection'
+
+export const schemaTypes = [
+  // blog documents
+  blogPost,
+  blogAuthor,
+  blogPage,
+  // blog support objects
+  seoSettings,
+  faqAnswerButton,
+  faqQuestion,
+  gallerySection,
+]
