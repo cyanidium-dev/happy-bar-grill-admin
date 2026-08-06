@@ -2,9 +2,36 @@ import {createSeoSingleton, type SeoSingletonConfig} from './createSeoSingleton'
 
 /**
  * SEO-синглтони інших сторінок сайту (крім blogPage — вже існує окремо).
- * Додавайте сюди нові сторінки за потреби, наприклад головну, контакти тощо.
+ * Список сторінок відповідає статичним маршрутам happy-bar-grill-frontend
+ * (src/app/[locale]/...). Додавайте сюди нові сторінки за потреби.
  */
-export const SITE_SEO_PAGE_CONFIGS: readonly SeoSingletonConfig[] = []
+export const SITE_SEO_PAGE_CONFIGS: readonly SeoSingletonConfig[] = [
+  {
+    name: 'seoHomePage',
+    title: 'Головна сторінка',
+    subtitle: 'SEO для головної',
+  },
+  {
+    name: 'seoMenuPage',
+    title: 'Меню',
+    subtitle: 'SEO для сторінки меню',
+  },
+  {
+    name: 'seoDeliveryPage',
+    title: 'Доставка та оплата',
+    subtitle: 'SEO для сторінки доставки та оплати',
+  },
+  {
+    name: 'seoAboutPage',
+    title: 'Про нас',
+    subtitle: 'SEO для сторінки "Про нас"',
+  },
+  {
+    name: 'seoContactsPage',
+    title: 'Контакти',
+    subtitle: 'SEO для сторінки контактів',
+  },
+]
 
 export const siteSeoPageTypes = SITE_SEO_PAGE_CONFIGS.map(createSeoSingleton)
 
