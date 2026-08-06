@@ -7,6 +7,9 @@ import {seoSettings} from './objects/seoSettings'
 import {faqAnswerButton} from './objects/faqAnswerButton'
 import {faqQuestion} from './objects/faqQuestion'
 import {gallerySection} from './objects/gallerySection'
+// === Меню ===
+import {menuCategory} from './documents/menuCategory'
+import {menuDish} from './documents/menuDish'
 
 export const schemaTypes = [
   // blog documents
@@ -19,4 +22,7 @@ export const schemaTypes = [
   faqAnswerButton,
   faqQuestion,
   gallerySection,
+  // menu documents
+  menuCategory,
+  menuDish,
 ]

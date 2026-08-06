@@ -18,6 +18,7 @@ function seoMenuItem(
 /**
  * Studio structure.
  *
+ * «Меню» — категорії та страви.
  * «Блог» — статті та автори.
  * «SEO» — SEO-налаштування сторінок сайту (зокрема сторінки блогу).
  */
@@ -25,6 +26,32 @@ export const structure: StructureResolver = (S: StructureBuilder) =>
   S.list()
     .title('Контент')
     .items([
+      S.listItem()
+        .title('🍽️ Меню')
+        .child(
+          S.list()
+            .title('Меню')
+            .items([
+              S.listItem()
+                .title('Категорії')
+                .child(
+                  S.documentTypeList('menuCategory')
+                    .title('Категорії меню')
+                    .defaultOrdering([
+                      {field: 'order', direction: 'asc'},
+                      {field: 'name', direction: 'asc'},
+                    ]),
+                ),
+              S.listItem()
+                .title('Страви')
+                .child(
+                  S.documentTypeList('menuDish')
+                    .title('Страви')
+                    .defaultOrdering([{field: 'name', direction: 'asc'}]),
+                ),
+            ]),
+        ),
+      S.divider(),
       S.listItem()
         .title('📰 Блог')
         .child(
