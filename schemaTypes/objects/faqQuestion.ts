@@ -1,4 +1,10 @@
 import {defineField, defineType} from 'sanity'
+import {
+  validateLocaleArrays,
+  validateLocaleStrings,
+  type LocaleArrayValue,
+  type LocaleStringValue,
+} from '../lib/localeValidation'
 
 /**
  * FAQ-питання — вбудований об'єкт (НЕ окремий документ).
@@ -16,43 +22,28 @@ export const faqQuestion = defineType({
     defineField({
       name: 'question',
       title: 'Питання',
-      type: 'string',
-      validation: (r) => r.required(),
+      type: 'localeString',
+      validation: (rule) =>
+        rule
+          .required()
+          .custom((value: LocaleStringValue | undefined) =>
+            validateLocaleStrings(value, {required: true}),
+          ),
     }),
     defineField({
       name: 'answer',
       title: 'Відповідь',
-      type: 'array',
-      of: [
-        {
-          type: 'block',
-          styles: [{title: 'Normal', value: 'normal'}],
-          lists: [{title: 'Bullet', value: 'bullet'}],
-          marks: {
-            decorators: [
-              {title: 'Strong', value: 'strong'},
-              {title: 'Emphasis', value: 'em'},
-            ],
-            annotations: [
-              {
-                name: 'link',
-                type: 'object',
-                title: 'Посилання в тексті',
-                fields: [
-                  defineField({name: 'href', type: 'url'}),
-                  defineField({name: 'newTab', type: 'boolean', initialValue: false}),
-                ],
-              },
-            ],
-          },
-        },
-        {type: 'faqAnswerButton'},
-      ],
-      validation: (r) => r.required().min(1),
+      type: 'localeFaqAnswer',
+      validation: (rule) =>
+        rule
+          .required()
+          .custom((value: LocaleArrayValue | undefined) =>
+            validateLocaleArrays(value, {required: true}),
+          ),
     }),
   ],
   preview: {
-    select: {title: 'question'},
+    select: {title: 'question.uk'},
     prepare: ({title}) => ({
       title: title || 'Питання без заголовка',
       subtitle: 'FAQ',

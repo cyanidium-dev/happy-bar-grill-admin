@@ -1,5 +1,11 @@
 import {defineField, defineType} from 'sanity'
-import {articlePortableTextOf} from './articlePortableText'
+import {
+  validateLocaleArrays,
+  validateLocaleStringMaxLength,
+  validateLocaleStrings,
+  type LocaleArrayValue,
+  type LocaleStringValue,
+} from '../lib/localeValidation'
 
 export const seoSettings = defineType({
   name: 'seoSettings',
@@ -8,44 +14,60 @@ export const seoSettings = defineType({
   fields: [
     defineField({
       name: 'metaTitle',
-      type: 'string',
+      type: 'localeString',
       title: 'SEO title',
       description: 'Заголовок сторінки для пошукових систем (до 60 символів)',
-      validation: (rule) => rule.max(60),
+      validation: (rule) =>
+        rule.custom((value: LocaleStringValue | undefined) => {
+          const pair = validateLocaleStrings(value)
+          if (pair !== true) return pair
+          return validateLocaleStringMaxLength(value, 60)
+        }),
     }),
     defineField({
       name: 'metaDescription',
-      type: 'text',
-      rows: 3,
+      type: 'localeText',
       title: 'SEO description',
       description: 'Короткий опис сторінки (до 160 символів)',
-      validation: (rule) => rule.max(260),
+      validation: (rule) =>
+        rule.custom((value: LocaleStringValue | undefined) => {
+          const pair = validateLocaleStrings(value)
+          if (pair !== true) return pair
+          return validateLocaleStringMaxLength(value, 260)
+        }),
     }),
     defineField({
       name: 'keywords',
-      type: 'array',
+      type: 'localeKeywords',
       title: 'Ключові слова',
       description: 'Додайте ключові слова через список тегів',
-      of: [{type: 'string'}],
-      options: {
-        layout: 'tags',
-      },
+      validation: (rule) =>
+        rule.custom((value: LocaleArrayValue | undefined) => validateLocaleArrays(value)),
     }),
     defineField({
       name: 'opengraphTitle',
-      type: 'string',
+      type: 'localeString',
       title: 'OG title',
       description: 'Заголовок для соціальних мереж (якщо порожньо — використовується SEO title)',
-      validation: (rule) => rule.max(70),
+      validation: (rule) =>
+        rule.custom((value: LocaleStringValue | undefined) => {
+          const pair = validateLocaleStrings(value)
+          if (pair !== true) return pair
+          return validateLocaleStringMaxLength(value, 70)
+        }),
     }),
     defineField({
       name: 'opengraphDescription',
-      type: 'text',
-      rows: 3,
+      type: 'localeText',
       title: 'OG description',
       description:
         'Опис для соціальних мереж (якщо порожньо — використовується SEO description)',
-      validation: (rule) => rule.max(300),
+      validation: (rule) =>
+        rule.custom((value: LocaleStringValue | undefined) => {
+          const pair = validateLocaleStrings(value)
+          if (pair !== true) return pair
+          return validateLocaleStringMaxLength(value, 300)
+        }),
     }),
     defineField({
       name: 'opengraphImage',
@@ -58,19 +80,22 @@ export const seoSettings = defineType({
       fields: [
         {
           name: 'alt',
-          type: 'string',
+          type: 'localeString',
           title: 'Альтернативний текст',
           description: 'Важливо для SEO та доступності',
+          validation: (rule: any) =>
+            rule.custom((value: LocaleStringValue | undefined) => validateLocaleStrings(value)),
         },
       ],
     }),
     defineField({
       name: 'content',
-      type: 'array',
+      type: 'localeArticlePortableText',
       title: 'Контент',
       description:
         'Додайте контент: заголовки, параграфи, списки, зображення, таблиці, кнопки',
-      of: articlePortableTextOf,
+      validation: (rule) =>
+        rule.custom((value: LocaleArrayValue | undefined) => validateLocaleArrays(value)),
     }),
     defineField({
       name: 'schemaJson',

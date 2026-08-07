@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {validateLocaleStrings, type LocaleStringValue} from '../lib/localeValidation'
 
 export const blogAuthor = defineType({
   name: 'blogAuthor',
@@ -8,8 +9,13 @@ export const blogAuthor = defineType({
     defineField({
       name: 'name',
       title: "Ім'я",
-      type: 'string',
-      validation: (rule) => rule.required(),
+      type: 'localeString',
+      validation: (rule) =>
+        rule
+          .required()
+          .custom((value: LocaleStringValue | undefined) =>
+            validateLocaleStrings(value, {required: true}),
+          ),
     }),
     defineField({
       name: 'photo',
@@ -20,7 +26,9 @@ export const blogAuthor = defineType({
         defineField({
           name: 'alt',
           title: 'Альтернативний текст',
-          type: 'string',
+          type: 'localeString',
+          validation: (rule) =>
+            rule.custom((value: LocaleStringValue | undefined) => validateLocaleStrings(value)),
         }),
       ],
     }),
@@ -32,7 +40,7 @@ export const blogAuthor = defineType({
     }),
   ],
   preview: {
-    select: {title: 'name', media: 'photo'},
+    select: {title: 'name.uk', media: 'photo'},
     prepare({title, media}) {
       return {
         title: title || "Без імені",

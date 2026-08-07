@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {validateLocaleStrings, type LocaleStringValue} from '../lib/localeValidation'
 
 /**
  * Категорія меню (happy-bar-grill-frontend: `/menu/[category]`).
@@ -13,17 +14,23 @@ export const menuCategory = defineType({
     defineField({
       name: 'name',
       title: 'Назва категорії',
-      type: 'string',
-      validation: (rule) => rule.required(),
+      type: 'localeString',
+      validation: (rule) =>
+        rule
+          .required()
+          .custom((value: LocaleStringValue | undefined) =>
+            validateLocaleStrings(value, {required: true}),
+          ),
     }),
     defineField({
       name: 'slug',
       type: 'slug',
       title: 'Адреса (slug)',
-      description: 'Використовується у посиланні /menu/[slug]. Автоматично генерується з назви, але можна змінити вручну',
+      description:
+        'Використовується у посиланні /menu/[slug]. Автоматично генерується з назви, але можна змінити вручну',
       validation: (rule) => rule.required(),
       options: {
-        source: 'name',
+        source: 'name.uk',
         maxLength: 96,
         slugify: (input: string) =>
           input
@@ -45,8 +52,10 @@ export const menuCategory = defineType({
         defineField({
           name: 'alt',
           title: 'Альтернативний текст',
-          type: 'string',
+          type: 'localeString',
           description: 'Важливо для SEO та доступності',
+          validation: (rule) =>
+            rule.custom((value: LocaleStringValue | undefined) => validateLocaleStrings(value)),
         }),
       ],
       validation: (rule) => rule.required(),
@@ -55,8 +64,9 @@ export const menuCategory = defineType({
       name: 'description',
       title: 'Опис категорії',
       description: 'Короткий опис, який може показуватись на сторінці категорії',
-      type: 'text',
-      rows: 3,
+      type: 'localeText',
+      validation: (rule) =>
+        rule.custom((value: LocaleStringValue | undefined) => validateLocaleStrings(value)),
     }),
     defineField({
       name: 'upsell',
@@ -79,13 +89,13 @@ export const menuCategory = defineType({
       name: 'orderAsc',
       by: [
         {field: 'order', direction: 'asc'},
-        {field: 'name', direction: 'asc'},
+        {field: 'name.uk', direction: 'asc'},
       ],
     },
   ],
   preview: {
     select: {
-      title: 'name',
+      title: 'name.uk',
       slug: 'slug.current',
       upsell: 'upsell',
       media: 'image',
