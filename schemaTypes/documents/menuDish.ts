@@ -125,6 +125,13 @@ export const menuDish = defineType({
       initialValue: true,
     }),
     defineField({
+      name: 'showOnHomepage',
+      title: 'Показувати на головній',
+      description: 'Увімкніть, щоб страва з’являлась у блоці страв на головній сторінці',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
       name: 'order',
       title: 'Порядок сортування в категорії',
       description: 'Менше число — вище в списку. За замовчуванням сортування за назвою',
@@ -148,11 +155,13 @@ export const menuDish = defineType({
       categoryName: 'category.name',
       price: 'price',
       available: 'available',
+      showOnHomepage: 'showOnHomepage',
       media: 'image',
     },
-    prepare({title, categoryName, price, available, media}) {
+    prepare({title, categoryName, price, available, showOnHomepage, media}) {
       const pricePart = price ? `${price} грн` : 'Без ціни'
       const parts = [categoryName, pricePart]
+      if (showOnHomepage) parts.push('На головній')
       if (available === false) parts.push('Прибрано з меню')
       return {
         title: title || 'Без назви',
