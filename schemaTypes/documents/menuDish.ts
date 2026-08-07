@@ -101,6 +101,18 @@ export const menuDish = defineType({
           ),
     }),
     defineField({
+      name: 'ingredients',
+      title: 'Склад',
+      description: 'Перелік інгредієнтів страви (показується на сторінці страви)',
+      type: 'localeText',
+      validation: (rule) =>
+        rule
+          .required()
+          .custom((value: LocaleStringValue | undefined) =>
+            validateLocaleStrings(value, {required: true}),
+          ),
+    }),
+    defineField({
       name: 'price',
       title: 'Ціна, грн',
       type: 'number',
