@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {validateLocaleStrings, type LocaleStringValue} from '../lib/localeValidation'
 
 /**
  * Страва меню (happy-bar-grill-frontend: `/menu/[category]/[dish]`, картки
@@ -13,8 +14,13 @@ export const menuDish = defineType({
     defineField({
       name: 'name',
       title: 'Назва страви',
-      type: 'string',
-      validation: (rule) => rule.required(),
+      type: 'localeString',
+      validation: (rule) =>
+        rule
+          .required()
+          .custom((value: LocaleStringValue | undefined) =>
+            validateLocaleStrings(value, {required: true}),
+          ),
     }),
     defineField({
       name: 'slug',
@@ -24,7 +30,7 @@ export const menuDish = defineType({
         'Використовується у посиланні /menu/[категорія]/[slug]. Автоматично генерується з назви, але можна змінити вручну',
       validation: (rule) => rule.required(),
       options: {
-        source: 'name',
+        source: 'name.uk',
         maxLength: 96,
         slugify: (input: string) =>
           input
@@ -52,8 +58,10 @@ export const menuDish = defineType({
         defineField({
           name: 'alt',
           title: 'Альтернативний текст',
-          type: 'string',
+          type: 'localeString',
           description: 'Важливо для SEO та доступності',
+          validation: (rule) =>
+            rule.custom((value: LocaleStringValue | undefined) => validateLocaleStrings(value)),
         }),
       ],
       validation: (rule) => rule.required(),
@@ -71,7 +79,11 @@ export const menuDish = defineType({
             defineField({
               name: 'alt',
               title: 'Альтернативний текст',
-              type: 'string',
+              type: 'localeString',
+              validation: (rule) =>
+                rule.custom((value: LocaleStringValue | undefined) =>
+                  validateLocaleStrings(value),
+                ),
             }),
           ],
         },
@@ -80,9 +92,13 @@ export const menuDish = defineType({
     defineField({
       name: 'description',
       title: 'Опис страви',
-      type: 'text',
-      rows: 4,
-      validation: (rule) => rule.required(),
+      type: 'localeText',
+      validation: (rule) =>
+        rule
+          .required()
+          .custom((value: LocaleStringValue | undefined) =>
+            validateLocaleStrings(value, {required: true}),
+          ),
     }),
     defineField({
       name: 'price',
@@ -143,16 +159,16 @@ export const menuDish = defineType({
       title: 'Порядок сортування',
       name: 'orderAsc',
       by: [
-        {field: 'category.name', direction: 'asc'},
+        {field: 'category.name.uk', direction: 'asc'},
         {field: 'order', direction: 'asc'},
-        {field: 'name', direction: 'asc'},
+        {field: 'name.uk', direction: 'asc'},
       ],
     },
   ],
   preview: {
     select: {
-      title: 'name',
-      categoryName: 'category.name',
+      title: 'name.uk',
+      categoryName: 'category.name.uk',
       price: 'price',
       available: 'available',
       showOnHomepage: 'showOnHomepage',

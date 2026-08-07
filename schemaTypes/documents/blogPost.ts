@@ -1,5 +1,10 @@
 import {defineField, defineType} from 'sanity'
-import {articlePortableTextOf} from '../objects/articlePortableText'
+import {
+  validateLocaleArrays,
+  validateLocaleStrings,
+  type LocaleArrayValue,
+  type LocaleStringValue,
+} from '../lib/localeValidation'
 
 export const blogPost = defineType({
   name: 'blogPost',
@@ -9,16 +14,26 @@ export const blogPost = defineType({
     // Hero секція
     defineField({
       name: 'heroTitle',
-      type: 'string',
+      type: 'localeString',
       title: 'Заголовок (Hero секція)',
-      validation: (rule) => rule.required(),
+      validation: (rule) =>
+        rule
+          .required()
+          .custom((value: LocaleStringValue | undefined) =>
+            validateLocaleStrings(value, {required: true}),
+          ),
     }),
     defineField({
       name: 'heroDescription',
-      type: 'text',
+      type: 'localeText',
       title: 'Опис (Hero секція)',
       description: 'Опис для Hero секції (можна додати перенос рядків)',
-      validation: (rule) => rule.required(),
+      validation: (rule) =>
+        rule
+          .required()
+          .custom((value: LocaleStringValue | undefined) =>
+            validateLocaleStrings(value, {required: true}),
+          ),
     }),
     defineField({
       name: 'heroDesktopImage',
@@ -30,9 +45,11 @@ export const blogPost = defineType({
       fields: [
         {
           name: 'alt',
-          type: 'string',
+          type: 'localeString',
           title: 'Альтернативний текст',
           description: 'Важливо для SEO та доступності',
+          validation: (rule: any) =>
+            rule.custom((value: LocaleStringValue | undefined) => validateLocaleStrings(value)),
         },
       ],
       validation: (rule) => rule.required(),
@@ -47,9 +64,11 @@ export const blogPost = defineType({
       fields: [
         {
           name: 'alt',
-          type: 'string',
+          type: 'localeString',
           title: 'Альтернативний текст',
           description: 'Важливо для SEO та доступності',
+          validation: (rule: any) =>
+            rule.custom((value: LocaleStringValue | undefined) => validateLocaleStrings(value)),
         },
       ],
       validation: (rule) => rule.required(),
@@ -61,7 +80,7 @@ export const blogPost = defineType({
       description: 'Автоматично генерується з заголовка, але можна змінити вручну',
       validation: (rule) => rule.required(),
       options: {
-        source: 'heroTitle',
+        source: 'heroTitle.uk',
         maxLength: 96,
         slugify: (input: string) =>
           input
@@ -83,11 +102,12 @@ export const blogPost = defineType({
     // Основний контент
     defineField({
       name: 'content',
-      type: 'array',
+      type: 'localeArticlePortableText',
       title: 'Основний контент',
       description:
         'Додайте контент статті: заголовки, параграфи, списки, зображення, таблиці, кнопки',
-      of: articlePortableTextOf,
+      validation: (rule) =>
+        rule.custom((value: LocaleArrayValue | undefined) => validateLocaleArrays(value)),
     }),
     defineField({
       name: 'customFaq',
@@ -105,10 +125,10 @@ export const blogPost = defineType({
   ],
   preview: {
     select: {
-      title: 'heroTitle',
+      title: 'heroTitle.uk',
       slug: 'slug.current',
       image: 'heroMobileImage',
-      authorName: 'author.name',
+      authorName: 'author.name.uk',
     },
     prepare(selection) {
       const {title, slug, image, authorName} = selection

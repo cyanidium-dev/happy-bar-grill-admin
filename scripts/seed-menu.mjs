@@ -340,10 +340,15 @@ async function uploadImage(client, url, filenamePrefix) {
   return asset._id
 }
 
+/** @param {string} text */
+function localeString(text) {
+  return {uk: text, ru: text}
+}
+
 function imageField(assetId, alt) {
   return {
     _type: 'image',
-    alt,
+    alt: localeString(alt),
     asset: {_type: 'reference', _ref: assetId},
   }
 }
@@ -370,7 +375,7 @@ async function main() {
     await client.createOrReplace({
       _id: id,
       _type: 'menuCategory',
-      name: CATEGORY_NAMES[cat.key],
+      name: localeString(CATEGORY_NAMES[cat.key]),
       slug: {_type: 'slug', current: cat.slug},
       image: imageField(assetId, CATEGORY_NAMES[cat.key]),
       upsell: false,
@@ -393,11 +398,11 @@ async function main() {
     const doc = {
       _id: id,
       _type: 'menuDish',
-      name: dish.name,
+      name: localeString(dish.name),
       slug: {_type: 'slug', current: dish.slug},
       category: {_type: 'reference', _ref: categoryId},
       image: imageField(assetId, dish.name),
-      description: dish.description,
+      description: localeString(dish.description),
       price: dish.price,
       weight: dish.weight,
       available: true,

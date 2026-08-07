@@ -3,6 +3,9 @@ import {defineField, defineType} from 'sanity'
 /**
  * Кнопка всередині Portable Text (FAQ, статті блогу).
  * На фронті рендериться окремим CTA-блоком, не як текстове посилання.
+ *
+ * Текст кнопки локалізується через батьківський locale-блок контенту
+ * (окремі uk/ru версії Portable Text), тому label залишається звичайним рядком.
  */
 export const faqAnswerButton = defineType({
   name: 'faqAnswerButton',
