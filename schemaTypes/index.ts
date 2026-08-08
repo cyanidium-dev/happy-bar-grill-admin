@@ -12,6 +12,8 @@ import {localeArticlePortableText, localeFaqAnswer} from './objects/localePortab
 // === Меню ===
 import {menuCategory} from './documents/menuCategory'
 import {menuDish} from './documents/menuDish'
+// === Баннери ===
+import {menuPageBanner} from './documents/menuPageBanner'
 
 export const schemaTypes = [
   // locale objects
@@ -33,4 +35,6 @@ export const schemaTypes = [
   // menu documents
   menuCategory,
   menuDish,
+  // banners
+  menuPageBanner,
 ]
