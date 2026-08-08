@@ -19,6 +19,7 @@ function seoMenuItem(
  * Studio structure.
  *
  * «Меню» — категорії та страви.
+ * «Баннери» — промо-банери сторінок.
  * «Блог» — статті та автори.
  * «SEO» — SEO-налаштування сторінок сайту (зокрема сторінки блогу).
  */
@@ -48,6 +49,23 @@ export const structure: StructureResolver = (S: StructureBuilder) =>
                   S.documentTypeList('menuDish')
                     .title('Страви')
                     .defaultOrdering([{field: 'name', direction: 'asc'}]),
+                ),
+            ]),
+        ),
+      S.divider(),
+      S.listItem()
+        .title('🖼️ Баннери')
+        .child(
+          S.list()
+            .title('Баннери')
+            .items([
+              S.listItem()
+                .title('Баннер сторінки меню')
+                .child(
+                  S.document()
+                    .schemaType('menuPageBanner')
+                    .documentId('menuPageBanner')
+                    .title('Баннер сторінки меню'),
                 ),
             ]),
         ),
