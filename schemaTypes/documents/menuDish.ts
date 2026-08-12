@@ -1,5 +1,23 @@
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 import {validateLocaleStrings, type LocaleStringValue} from '../lib/localeValidation'
+
+/** 14 алергенів згідно з Регламентом ЄС 1169/2011 (українське маркування). */
+const ALLERGEN_OPTIONS = [
+  {title: 'Злаки, що містять глютен', value: 'gluten'},
+  {title: 'Ракоподібні', value: 'crustaceans'},
+  {title: 'Яйця', value: 'eggs'},
+  {title: 'Риба', value: 'fish'},
+  {title: 'Арахіс', value: 'peanuts'},
+  {title: 'Соя', value: 'soy'},
+  {title: 'Молоко (включно з лактозою)', value: 'milk'},
+  {title: 'Горіхи', value: 'nuts'},
+  {title: 'Селера', value: 'celery'},
+  {title: 'Гірчиця', value: 'mustard'},
+  {title: 'Кунжут', value: 'sesame'},
+  {title: 'Діоксид сірки та сульфіти', value: 'sulphites'},
+  {title: 'Люпин', value: 'lupin'},
+  {title: 'Молюски', value: 'molluscs'},
+] as const
 
 /**
  * Страва меню (happy-bar-grill-frontend: `/menu/[category]/[dish]`, картки
@@ -113,6 +131,18 @@ export const menuDish = defineType({
           ),
     }),
     defineField({
+      name: 'allergens',
+      title: 'Алергени',
+      description:
+        'Оберіть алергени, які містить страва. Порожній список означає, що алергенів немає або вони ще не вказані',
+      type: 'array',
+      of: [defineArrayMember({type: 'string'})],
+      options: {
+        list: [...ALLERGEN_OPTIONS],
+        layout: 'grid',
+      },
+    }),
+    defineField({
       name: 'price',
       title: 'Ціна, грн',
       type: 'number',
@@ -130,6 +160,13 @@ export const menuDish = defineType({
       title: 'Вага, г',
       type: 'number',
       validation: (rule) => rule.required().positive(),
+    }),
+    defineField({
+      name: 'calories',
+      title: 'Калорійність, ккал',
+      description: 'Енергетична цінність порції (на вказану вагу страви)',
+      type: 'number',
+      validation: (rule) => rule.integer().min(0),
     }),
     defineField({
       name: 'tag',
