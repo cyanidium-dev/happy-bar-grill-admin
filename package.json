@@ -11,7 +11,8 @@
     "dev": "sanity dev",
     "start": "sanity start",
     "seed:menu": "node scripts/seed-menu.mjs",
-    "seed:menu-banner": "node scripts/seed-menu-banner.mjs"
+    "seed:menu-banner": "node scripts/seed-menu-banner.mjs",
+    "seed:seo": "node scripts/seed-seo.mjs"
   },
   "keywords": [
     "sanity"
