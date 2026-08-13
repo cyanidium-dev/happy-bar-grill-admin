@@ -89,15 +89,6 @@ export const seoSettings = defineType({
       ],
     }),
     defineField({
-      name: 'content',
-      type: 'localeArticlePortableText',
-      title: 'Контент',
-      description:
-        'Додайте контент: заголовки, параграфи, списки, зображення, таблиці, кнопки',
-      validation: (rule) =>
-        rule.custom((value: LocaleArrayValue | undefined) => validateLocaleArrays(value)),
-    }),
-    defineField({
       name: 'schemaJson',
       type: 'file',
       title: 'schema.org JSON',
