@@ -82,6 +82,11 @@ export const menuCategory = defineType({
       description: 'Менше число — вище в списку категорій. За замовчуванням сортування за назвою',
       type: 'number',
     }),
+    defineField({
+      name: 'seo',
+      type: 'seoSettings',
+      title: 'SEO блок',
+    }),
   ],
   orderings: [
     {
