@@ -202,6 +202,11 @@ export const menuDish = defineType({
       description: 'Менше число — вище в списку. За замовчуванням сортування за назвою',
       type: 'number',
     }),
+    defineField({
+      name: 'seo',
+      type: 'seoSettings',
+      title: 'SEO блок',
+    }),
   ],
   orderings: [
     {
